@@ -13,15 +13,23 @@ function render(selector, html){
 /* Creating the footer */
 function createFooter(name, year = new Date().getFullYear()){
     const links = navLinks.map((link) => {
-    return `<li><a href="${link.href}">${link.label}</a></li>`;
-    }).join("");
+    /* I think this looks better. The links not being in a list and with a space between */
+    return `<a href="${link.href}">${link.label}</a>`;
+    }).join(" ");
+    return `
+    <p>&copy; ${year} ${name} 123 Main Street</p>
+    <p>${links}</p>
+    `;
+    /* But this is how I had it before */
+    /*return `<li><a href="${link.href}">${link.label}</a></li>`;
+    }).join(" ");
     return `
     <p>&copy; ${year} ${name}</p>
     <p>123 Main Street</p>
     <nav>
         <menu>${links}</menu>
     </nav>
-    `;
+    `;*/
 }
 
 /* Creating the header */
